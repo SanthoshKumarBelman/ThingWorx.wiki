@@ -160,6 +160,7 @@ scripts.SK_TG_TV = {
 
 ### Configure Handlers for Microwave, Refrigerator & TV
 #### Handler for Microwave _microwave_h.lua_
+* Change directory to _/home/pi/microserver/etc/custom/handlers_ and create file _microwave_h.lua_
 ```
 module("handlers.microwave_h", thingworx.handler.extend)`
 
@@ -234,6 +235,205 @@ function read(me, pt, headers, query)`
   
   return 200
 end
+
+function write(me, pt, headers, query, data)
+
+  tw_mutex.lock()
+
+  pt.next = {
+    value = data.value,
+    time = os.time() * 1000,
+    quality = data.quality or "GOOD"
+  }
+
+  tw_mutex.unlock()
+
+  return 200
+end
+```
+#### Handler for Microwave _TV_h.lua_
+* Change directory to _/home/pi/microserver/etc/custom/handlers_ and create file _TV_h.lua_
+```
+module("handlers.TV_h", thingworx.handler.extend)
+
+function read(me, pt, headers, query)
+    
+	log.info(p_data.name,"Entering TV Read Handler function")
+  
+	csvtools = require("csvtools")
+	csvFile = io.open("\/home\/pi\/microserver\/logs\/events_TV.log", "r")
+  
+	if csvFile~=nil then 
+		log.info(p_data.name,"File is available")
+	else 
+		log.info(p_data.name,"File not available") 
+	end
+  
+	log.info(p_data.name,"File Opened")
+  
+	local lastLine = csvtools.getLastLine(csvFile)
+  
+    if lastLine~=nil then 
+		log.info(p_data.name,"Data is read from file")
+	else 
+		log.info(p_data.name,"Data is NOT  from file") 
+	end
+  
+  local timestamp = tonumber(lastLine[1])
+  local temperature = tonumber(lastLine[2])
+  local powerConsumption = tonumber(lastLine[3])
+  local channel = tostring(lastLine[4])
+  local inUse = tostring(lastLine[5])
+  
+  local logStr = "Collected the data for refrigerator Temperature" 
+  log.info(p_data.name,logStr)
+ -- io.close(csvFile)
+	
+  tw_mutex.lock()
+
+  -- Set the 'current' values if the internal 'next' cache 
+  -- has been updated
+  local functionType = pt.functionType
+  if(functionType == "temperature") then
+		--User set value, just set it if it changed
+    pt.value = temperature
+    pt.time = timestamp
+    pt.quality = "GOOD"
+  end
+
+  if(functionType == "power") then
+		--User set value, just set it if it changed
+	log.info(p_data.name,"Inside function:Power ") 
+    pt.value = powerConsumption
+    pt.time = timestamp
+    pt.quality = "GOOD"
+  end
+  if(functionType == "channel") then
+		--User set value, just set it if it changed
+	log.info(p_data.name,"Inside function:Channel ") 
+    pt.value = channel
+    pt.time = timestamp
+    pt.quality = "GOOD"
+  end
+  if(functionType == "inUse") then
+		--User set value, just set it if it changed
+	log.info(p_data.name,"Inside function:inUse ") 
+    pt.value = inUse
+    pt.time = timestamp
+    pt.quality = "GOOD"
+  end 
+
+
+  pt.next = nil
+  tw_mutex.unlock()
+  
+  return 200
+end
+
+function write(me, pt, headers, query, data)
+
+  tw_mutex.lock()
+
+  pt.next = {
+    value = data.value,
+    time = os.time() * 1000,
+    quality = data.quality or "GOOD"
+  }
+
+  tw_mutex.unlock()
+
+  return 200
+end
+```
+#### Handler for _Refrigirator_h_v2.lua_
+* Change directory to _/home/pi/microserver/etc/custom/handlers_ and create file _Refrigirator_h_v2.lua_
+```
+module("handlers.Refrigirator_h_v2", thingworx.handler.extend)
+
+function read(me, pt, headers, query)
+
+        log.info(p_data.name,"Entering Refrigerator Read Handler function")
+
+        csvtools = require("csvtools")
+        csvFile = io.open("\/home\/pi\/microserver\/logs\/events_refrigerator.log", "r")
+
+        if csvFile~=nil then
+                log.info(p_data.name,"File is available")
+        else
+                log.info(p_data.name,"File not available")
+        end
+
+        log.info(p_data.name,"File Opened")
+
+        local lastLine = csvtools.getLastLine(csvFile)
+
+    if lastLine~=nil then
+                log.info(p_data.name,"Data is read from file")
+                local temp = tonumber(lastLine[2])
+                local milkSts = tostring(lastLine[6])
+                log.info(p_data.name,temp)
+                log.info(p_data.name,milkSts)
+        else
+                log.info(p_data.name,"Data is NOT  from file")
+        end
+
+  local timestamp = tonumber(lastLine[1])
+  local temperature = tonumber(lastLine[2])
+  local powerConsumption = tonumber(lastLine[3])
+  local doorStatus = tostring(lastLine[4])
+  local eggStatus = tostring(lastLine[5])
+  local milkStatus = tostring(lastLine[6])
+  local logStr = "Collected the data for refrigerator Temperature"
+  log.info(p_data.name,logStr)
+ -- io.close(csvFile)
+
+  tw_mutex.lock()
+
+  -- Set the 'current' values if the internal 'next' cache
+  -- has been updated
+  local functionType = pt.functionType
+  if(functionType == "temperature") then
+                --User set value, just set it if it changed
+    pt.value = temperature
+    pt.time = timestamp
+    pt.quality = "GOOD"
+  end
+
+  if(functionType == "power") then
+                --User set value, just set it if it changed
+        log.info(p_data.name,"Inside function:Power ")
+    pt.value = powerConsumption
+    pt.time = timestamp
+    pt.quality = "GOOD"
+  end
+  if(functionType == "door") then
+                --User set value, just set it if it changed
+        log.info(p_data.name,"Inside function:door ")
+    pt.value = doorStatus
+    pt.time = timestamp
+    pt.quality = "GOOD"
+  end
+  if(functionType == "eggStatus") then
+                --User set value, just set it if it changed
+        log.info(p_data.name,"Inside function:eggStatus ")
+    pt.value = doorStatus
+    pt.time = timestamp
+    pt.quality = "GOOD"
+  end
+  if(functionType == "milk") then
+                --User set value, just set it if it changed
+        log.info(p_data.name,"Inside function:milk ")
+    pt.value = milkStatus
+    pt.time = timestamp
+    pt.quality = "GOOD"
+  end
+
+  pt.next = nil
+  tw_mutex.unlock()
+
+  return 200
+end
+
 
 function write(me, pt, headers, query, data)
 
