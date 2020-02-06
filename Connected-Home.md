@@ -49,8 +49,75 @@ With the connected home, one can monitor, check and instruct household appliance
 * Configure VNC Server as _Enabled_ (this would help to connect Raspberry Pi remotely)
 ## Configure EMS / Edge MicroServer
 ### Install EMS
+* 
 ### Configure config.json
+`{
+    "ws_servers": [{
+        "host": "MENTION_YOUR_THINGWORX_HOST_URL",
+        "port": 443
+    }],
+    "appKey": "MENTION_YOUR_ACTIVE_API_KEY",
+    "logger": {
+        "level":             "INFO",
+        "publish_directory": "\/home\/pi\/microserver\/logs",
+        "publish_level":     "INFO",
+        "max_file_storage":  2000000,
+        "auto_flush":        true
+    },
+    "http_server":  {
+        "ssl": false,
+        "authenticate": false
+    },
+    "ws_connection": {
+        "encryption": "ssl"
+    },
+    "certificates": {
+        "validate": false
+    },
+    "tunnel": {
+        "buffer_size":    8192,  
+        "read_timeout":   10,  
+        "idle_timeout":   300000,
+        "max_concurrent": 4
+    },
+    "file": {
+        "buffer_size": 8192, 
+        "max_file_size": 8000000000,  
+        "virtual_dirs": [   
+            {"other":   "\/home\/pi\/microserver\/other"},
+            {"tw":      "\/home\/pi\/microserver\/tw"},     
+            {"updates": "\/home\/pi\/microserver\/updates"}          
+        ],
+        "staging_dir":  "\/home\/pi\/microserver\/staging" 
+    }   
+}`
 ### Configure config.lua
+`scripts.log_level = "INFO"`
+
+`scripts.script_resource_ssl = false`
+`scripts.script_resource_authenticate = false `
+
+`scripts.SK_TG_Refrigerator = {
+        file = "thing.lua",
+        template = "Refrigirator",
+        scanRate = 10000,
+        sw_update_dir = "\/home\/pi\/microserver\/updates"
+}`
+
+`scripts.SK_TG_Microwave = {
+        file = "thing.lua",
+        template = "Microwave",
+        scanRate = 10000,
+        sw_update_dir = "\/home\/pi\/microserver\/updates"
+}`
+
+`scripts.SK_TG_TV = {
+        file = "thing.lua",
+        template = "TV",
+        scanRate = 10000,
+        sw_update_dir = "\/home\/pi\/microserver\/updates"
+}`
+***
 ### Configure event_log files for the appliances
 ### Configure Thing templates.lua
 * Refrigerator
