@@ -452,6 +452,7 @@ end
 ```
 ### Configure _templates.lua_ for _Microwave, Refrigerator & TV_
 #### Template for Microwave _microwave.lua_
+* Change directory to _/home/pi/microserver/etc/custom/templates_ and create file _microwave.lua_
 ````
 module ("templates.Microwave", thingworx.template.extend)
 dataShapes.MicrowaveReading(
@@ -529,10 +530,118 @@ services.Instruct_Microwave = function(me, headers, query, data)
     return 200, nil
 end  -- end of function
 ````
+#### Template for Refrigerator _Refrigirator.lua_
+* Change directory to _/home/pi/microserver/etc/custom/templates_ and create file _Refrigirator.lua_
+```
+module ("templates.Refrigirator", thingworx.template.extend)
 
-* Refrigerator
-* Microwave
-* TV
+dataShapes.RefrigeratorReading(
+  { name = "Temperature", baseType = "INTEGER" },
+  { name = "Amps", baseType = "NUMBER" },
+  { name = "DoorStatus", baseType = "STRING", aspects = {defaultValue="Unknown"} },
+  { name = "MilkStatus", baseType = "STRING", aspects = {defaultValue="Unknown"} },
+  { name = "Time", baseType = "DATETIME" }
+)
+
+
+
+properties.powerConsumption = { baseType="NUMBER", pushType="NEVER", value=10, handler="Refrigirator_h_v2", functionType="power"}
+properties.doorStatus = { baseType="STRING", pushType="NEVER", value="Open", handler="Refrigirator_h_v2", functionType="door"}
+--properties.eggStatus = { baseType="BOOLEAN", pushType="NEVER", value=true, handler="Refrigirator_h_v2", functionType="eggStatus" }
+properties.milkStatus = { baseType="STRING", pushType="NEVER", value="Not Available", handler="Refrigirator_h_v2", functionType="milk" }
+properties.temperature = { baseType="NUMBER", pushType="NEVER", handler="Refrigirator_h_v2", functionType="temperature"}
+
+
+serviceDefinitions.GetRefrigeratorReading(
+  output { baseType="INFOTABLE", description="The Refrigerator's current readings", aspects={dataShape="RefrigeratorReading"} },
+  description { "Returns the Refrigerator's current readgins" }
+)
+
+services.GetRefrigeratorReading = function(me, headers, query, data)
+  tw_mutex.lock()
+  local ds = DataShape.RefrigeratorReading:clone()
+  tw_mutex.unlock()
+  local result = tw_infotable.createInfoTable(ds)
+
+  csvtools = require("csvtools")
+  csvFile = io.open("\/home\/pi\/microserver\/logs\/refrigerator_events.csv", "r")
+
+
+  local lastLine = csvtools.getLastLine(csvFile)
+
+  local success, err = result:addRow({
+     Temperature = tonumber(lastLine[2]),
+         Amps = tonumber(lastLine[3]),
+         DoorStatus = tostring(lastLine[4]),
+         MilkStatus = tostring(lastLine[6]),
+         Time = tonumber(lastLine[1])
+  })
+
+  if err then return 400, err end
+  return 200, result
+end
+
+serviceDefinitions.Instruct_Refrigerator(
+  input { name="instruction", baseType="STRING", description="The Task to perform operations like restart, poweroff" },
+  output { baseType="NOTHING", description=" " },
+  description { "Restart the Restart the Refrigerator" }
+)
+
+services.Instruct_Refrigerator = function(me, headers, query, data)
+  if not data.instruction then
+    return 400, "Instruction is missing. You must provide the instruction like restart, poweroff"
+  end
+
+ --[[
+  csvtools = require("csvtools")
+  csvFile = io.open("\/home\/pi\/microserver\/instructions\/instruction_details.csv", "r")
+  local csvTable = csvtools.csvfile2table(csvFile)
+
+  local instruct = data.instruction
+  print("Instruction received = " .. instruct)
+  print("Instruction received data.instruction = " .. data.instruction)
+  local instructionRow = 0
+
+  for k, v in ipairs(csvTable) do
+    print("V [k] = " .. v[k] .. "--k = " .. k)
+        if v[k] ==  instruct then
+                instructionRow = k
+                break
+        end  -- end of if
+  end  -- end of for
+
+  if instructionRow == 0 then
+        local msgStr = "Instrcution details provided is = " .. instructionRow .. " not matching. Please provide the correct instuction details"
+        return 400, msgStr
+  end -- end of if
+
+  local task = csvTable[instructionRow][1]
+  local sheduled_at = csvTable[instructionRow][2]
+  local timeStamp = tostring(os.time())
+  local wait = csvTable[instructionRow][3]
+  local logDetails = timeStamp .. "..Task = " .. task .. " Scheduled at (in min) = " .. sheduled_at .. " with waiting windwo (in min) = " .. wait
+  local instrcutionLogFilename = "log_" .. tostring(os.time()) .. "instruction.logs"
+  local instrcutionLogPath = "\/home\/pi\/microserver\/logs\/" .. instrcutionLogFilename
+  instructionLogFile = io.open(instrcutionLogPath, "w")
+  instructionLogFile:write(logDetails)
+  instructionLogFile:close()
+  ]]
+
+  local instruct = data.instruction
+  if instruct == "Restart" then
+        print("Powering off.....")
+        --io.popen("vcgencmd poweroff")
+        --subprocess.Popen(['sudo', 'shutdown', '-h', 'now'])
+        os.execute("sudo shutdown -h now")
+  end
+
+
+  return 200, nil
+end  -- end of fuction
+```
+
+#### Template for Refrigerator _TV.lua_
+* Change directory to _/home/pi/microserver/etc/custom/templates_ and create file _TV.lua_
 
 ## Thingworx - implementation
 ### Define Thing Tempates & Thing
