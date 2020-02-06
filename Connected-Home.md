@@ -31,6 +31,9 @@ With connected home, one can monitor, check and instruct household appliances re
 ![](https://github.com/SanthoshKumarBelman/ThingWorx/blob/master/SD%20Formatting.png)
 ***
 * 
-
+![Flash SD Card](https://github.com/SanthoshKumarBelman/ThingWorx/blob/master/FlashOS_1.png)
+***
+![Flash SD completed](https://github.com/SanthoshKumarBelman/ThingWorx/blob/master/FlashOS_2.png)
+***
 
 
