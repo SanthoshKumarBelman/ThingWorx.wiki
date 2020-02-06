@@ -3,7 +3,7 @@ An IoT related Proof of concept or Proof of Technology for the connected home.
 
 This POC demonstrates and covers the steps followed in achieving the goal.
 
-With the connected home, one can monitor, check and instruct household appliances remotely using a Smartphone or Laptop from anywhere say office, mall, theater so and so forth. 
+With the connected home, one can monitor, check and instruct household appliances remotely using a Smartphone or Laptop from anywhere say office, mall, theater so on and so forth. 
 
 ## Tools & technology
 * Raspberry Pi (Edge Gateway / Edge Server)
@@ -47,5 +47,22 @@ With the connected home, one can monitor, check and instruct household appliance
 ***
 * Configure Raspeverry with _network_ details
 * Configure VNC Server as _Enabled_ (this would help to connect Raspberry Pi remotely)
-*
+## Configure EMS / Edge MicroServer
+### Install EMS
+### Configure config.json
+### Configure config.lua
+### Configure event_log files for the appliances
+### Configure Thing templates.lua
+* Refrigerator
+* Microwave
+* TV
 
+## Thingworx - implementation
+### Define Thing Tempates & Thing
+### Configure Remote Properties
+
+## Thingworx - UI implementation
+### Model Layout & Widgets
+### COnfigure widgets
+
+## Testing & Snapshots
