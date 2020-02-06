@@ -91,6 +91,12 @@ With the connected home, one can monitor, check and instruct household appliance
         "staging_dir":  "\/home\/pi\/microserver\/staging" 
     }   
 }`
+* Create the folder /home/pi/microserver/other
+* Create the folder /home/pi/microserver/tw
+* Create the folder /home/pi/microserver/updates
+* Create the folder /home/pi/microserver/staging
+* run the following command chmod 755 for other, tw, updates, staging 
+
 ### Configure config.lua
 `scripts.log_level = "INFO"`
 
@@ -119,8 +125,18 @@ With the connected home, one can monitor, check and instruct household appliance
 }`
 ***
 ### Configure event_log files for the appliances
-* Refrigerator Events (_events_refrigerotr.log_)
+* Refrigerator Events (_events_refrigerator.log_)
+`Timestamp,Temperature,Power,DoorStatus,EggStatus,MilkStatus
+1501507774000,4,2,"closed","true","Available"
+1501507774000,4,2,"closed","true","Available"
+1501507774000,4,2,"Open","true","NotAvailable"
+1501507774000,35,2,"closed","true","NotAvailable"
+1501507774000,32,2,"Open","true","NotAvailable"`
 * Microwave Events (_events_microwave.log_)
+`Timestamp,Temperature,Power,DoorStatus,UsageStatus
+1501507774000,4,2,"closed","Available"
+1501507774000,4,2,"Open","Available"
+1501507774000,4,2,"closed","Available"`
 * TV Events (_events_tv.log_)
 `Timestamp,Temperature,Power,Channel,UsageStatus
 1501507774000,4,2,"HBO","Available"
