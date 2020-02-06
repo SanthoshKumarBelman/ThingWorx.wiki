@@ -28,11 +28,13 @@ With connected home, one can monitor, check and instruct household appliances re
 * Download BalencaEtcher from ([https://www.balena.io/etcher/](https://www.balena.io/etcher/)) to flash the OS image into SD card
 * Insert the SD card into the laptop using SD Card reader & format the SD card
 ***
+* Format SD card
 ![](https://github.com/SanthoshKumarBelman/ThingWorx/blob/master/SD%20Formatting.png)
 ***
-* 
+* Flash SD Card
 ![Flash SD Card](https://github.com/SanthoshKumarBelman/ThingWorx/blob/master/FlashOS_1.png)
 ***
+* Flash SD completed
 ![Flash SD completed](https://github.com/SanthoshKumarBelman/ThingWorx/blob/master/FlashOS_2.png)
 ***
 
