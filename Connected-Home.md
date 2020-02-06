@@ -642,7 +642,31 @@ end  -- end of fuction
 
 #### Template for Refrigerator _TV.lua_
 * Change directory to _/home/pi/microserver/etc/custom/templates_ and create file _TV.lua_
-
+## Start Edge Micro Server
+* Change directory to _/home/pi/microserver_
+* Execute the commands: _sudo ./wsems_ and _sudo ./luaScriptResource_
+* Check the logs _/microserver/logs/wsems_log1.log_
+```
+[FORCE] 2019-12-20 11:38:55,213 ./wsems: Initializing EMS ....
+[FORCE] 2019-12-20 11:38:55,213 main: Using config file /home/pi/microserver/etc/config.json
+[INFO ] 2019-12-20 11:38:55,213 ./wsems: Creating the WsEms proxy.
+[INFO ] 2019-12-20 11:38:55,213 ./wsems: Starting HTTP Server.
+[WARN ] 2019-12-20 11:38:55,213 Main: Encryption is disabled on HTTP Server.
+[WARN ] 2019-12-20 11:38:55,213 Main: Authentication is disabled on the HTTP Server.
+[INFO ] 2019-12-20 11:38:55,214 ./wsems: Initializing the ThingWorx REST interface.
+[FORCE] 2019-12-20 11:38:55,214 httpServer: starting http server port=8000
+[INFO ] 2019-12-20 11:38:55,214 wsEmsProxy::initialize: FIPS is disabled.
+[INFO ] 2019-12-20 11:38:55,214 wsEmsProxy::initialize: Encryption is enabled on Web Socket connection.
+[WARN ] 2019-12-20 17:08:55,216 SDK: SDK Version: 2.2.0
+[WARN ] 2019-12-20 17:08:55,216 SDK: TLS Library: OpenSSL
+[WARN ] 2019-12-20 17:08:55,216 SDK: TLS Library Version: 1.0.2l-fips
+[WARN ] 2019-12-20 17:08:55,217 SDK: FIPS Capable
+[INFO ] 2019-12-20 11:38:55,331 WsProxy::initialize: EMS Version 5.4.5.512
+[INFO ] 2019-12-20 11:38:55,331 WsProxy::initialize: twApi singleton initialized
+[WARN ] 2019-12-20 11:38:55,332 WsProxy::initialize: Certificate validation is disabled.
+[INFO ] 2019-12-20 11:38:55,334 wsEmsProxy::initialize: Initialization complete!
+[INFO ] 2019-12-20 11:38:55,335 ./wsems: Starting the connection.
+```
 ## Thingworx - implementation
 ### Define Thing Tempates & Thing
 ### Configure Remote Properties
