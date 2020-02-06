@@ -62,7 +62,8 @@ With the connected home, one can monitor, check and instruct household appliance
 ### Configure config.json
 * Change directory to _/home/pi/microserver/etc_
 * Configure _config.json_ with following details
-`{
+```
+{
     "ws_servers": [{
         "host": "ptcu-thingworx74-fundamentals.portal.ptc.io",
         "port": 443
@@ -103,37 +104,37 @@ With the connected home, one can monitor, check and instruct household appliance
         ],
         "staging_dir":  "\/home\/pi\/microserver\/staging"
     }
-`
+```
 
 ### Configure config.lua
 * Change directory to _/home/pi/microserver/etc_
 * Configure _config.lua_ with following details
+```
+scripts.log_level = "INFO"
 
-`scripts.log_level = "INFO"`
+scripts.script_resource_ssl = false
+scripts.script_resource_authenticate = false 
 
-`scripts.script_resource_ssl = false`
-`scripts.script_resource_authenticate = false `
-
-`scripts.SK_TG_Refrigerator = {
+scripts.SK_TG_Refrigerator = {
         file = "thing.lua",
         template = "Refrigirator",
         scanRate = 10000,
         sw_update_dir = "\/home\/pi\/microserver\/updates"
-}`
+}
 
-`scripts.SK_TG_Microwave = {
+scripts.SK_TG_Microwave = {
         file = "thing.lua",
         template = "Microwave",
         scanRate = 10000,
         sw_update_dir = "\/home\/pi\/microserver\/updates"
-}`
-
-`scripts.SK_TG_TV = {
+}
+scripts.SK_TG_TV = {
         file = "thing.lua",
         template = "TV",
         scanRate = 10000,
         sw_update_dir = "\/home\/pi\/microserver\/updates"
-}`
+}
+```
 ***
 ### Configure event_log files for the appliances
 * Refrigerator Events (_events_refrigerator.log_) in _/home/pi/microserver/logs_
@@ -159,9 +160,10 @@ With the connected home, one can monitor, check and instruct household appliance
 
 ### Configure Handlers for Microwave, Refrigerator & TV
 #### Handler for Microwave _microwave_h.lua_
-`module("handlers.microwave_h", thingworx.handler.extend)`
+```
+module("handlers.microwave_h", thingworx.handler.extend)`
 
-`function read(me, pt, headers, query)`
+function read(me, pt, headers, query)`
     	`log.info(p_data.name,"Entering TV Read Handler function")`
   
 	csvtools = require("csvtools")
@@ -183,73 +185,151 @@ With the connected home, one can monitor, check and instruct household appliance
 		log.info(p_data.name,"Data is NOT  in file") 
 	end
   
-`  local timestamp = tonumber(lastLine[1])`
-`  local temperature = tonumber(lastLine[2])`
-`  local powerConsumption = tonumber(lastLine[3])`
-`  local DoorStatus = tostring(lastLine[4])`
-`  local inUse = tostring(lastLine[5])`
+  local timestamp = tonumber(lastLine[1])
+  local temperature = tonumber(lastLine[2])
+  local powerConsumption = tonumber(lastLine[3])
+  local DoorStatus = tostring(lastLine[4])
+  local inUse = tostring(lastLine[5])
   
-`  local logStr = "Collected the data for refrigerator Temperature" `
-`  log.info(p_data.name,logStr)`
-` -- io.close(csvFile)`
+  local logStr = "Collected the data for refrigerator Temperature" 
+  log.info(p_data.name,logStr)
+ -- io.close(csvFile)
 	
-`  tw_mutex.lock()`
+  tw_mutex.lock()
 
-`  -- Set the 'current' values if the internal 'next' cache `
-`  -- has been updated`
-`  local functionType = pt.functionType`
-`  if(functionType == "temperature") then
+  -- Set the 'current' values if the internal 'next' cache 
+  -- has been updated
+  local functionType = pt.functionType
+  if(functionType == "temperature") then
 		--User set value, just set it if it changed
     pt.value = temperature
     pt.time = timestamp
     pt.quality = "GOOD"
-  end `
-
-`  if(functionType == "power") then
+  end 
+  if(functionType == "power") then
 		--User set value, just set it if it changed
 	log.info(p_data.name,"Inside function:Power ") 
     pt.value = powerConsumption
     pt.time = timestamp
     pt.quality = "GOOD"
-  end`
-`  if(functionType == "door") then
+  end
+  if(functionType == "door") then
 		--User set value, just set it if it changed
 	log.info(p_data.name,"Inside function:DoorStatus ") 
     pt.value = DoorStatus
     pt.time = timestamp
     pt.quality = "GOOD"
-  end`
-`  if(functionType == "inUse") then
+  end
+  if(functionType == "inUse") then
 		--User set value, just set it if it changed
 	log.info(p_data.name,"Inside function:inUse ") 
     pt.value = inUse
     pt.time = timestamp
     pt.quality = "GOOD"
-  end `
+  end 
 
 
-`  pt.next = nil`
-`  tw_mutex.unlock()`
+  pt.next = nil
+  tw_mutex.unlock()
   
-`  return 200`
-`end`
+  return 200
+end
 
-`function write(me, pt, headers, query, data)`
+function write(me, pt, headers, query, data)
 
-`  tw_mutex.lock()`
+  tw_mutex.lock()
 
-`  pt.next = {
+  pt.next = {
     value = data.value,
     time = os.time() * 1000,
     quality = data.quality or "GOOD"
-  }`
+  }
 
-`  tw_mutex.unlock()`
+  tw_mutex.unlock()
 
-`  return 200`
-`end`
+  return 200
+end
+```
+### Configure _templates.lua_ for _Microwave, Refrigerator & TV_
+#### Template for Microwave _microwave.lua_
+````
+module ("templates.Microwave", thingworx.template.extend)
+dataShapes.MicrowaveReading(
+  { name = "Temperature", baseType = "INTEGER" },
+  { name = "Amps", baseType = "NUMBER" },
+  { name = "DoorStatus", baseType = "STRING", aspects = {defaultValue="Unknown"} },
+  { name = "inUse", baseType = "STRING", aspects = {defaultValue="Unknown"} },
+  { name = "Time", baseType = "DATETIME" }
+)
+properties.powerConsumption = { baseType="NUMBER", pushType="NEVER", value=10, handler="microwave_h", functionType="power"}
+properties.doorStatus = { baseType="STRING", pushType="NEVER", value="Open", handler="microwave_h", functionType="door"}
+properties.usageStatus = { baseType="STRING", pushType="NEVER", value="Not Available", handler="microwave_h", functionType="inUse" }
+properties.temperature = { baseType="NUMBER", pushType="NEVER", value=1, handler="microwave_h", functionType="temperature"}
+serviceDefinitions.MicrowaveReading(
+  output { baseType="INFOTABLE", description="The Microwave's current readings", aspects={dataShape="MicrowaveReading"} },
+  description { "Returns the Microwave's current readgings" }
+)
+services.GetMicrowaveReading = function(me, headers, query, data)
+  tw_mutex.lock()
+  local ds = DataShape.MicrowaveReading:clone()
+  tw_mutex.unlock()
+  local result = tw_infotable.createInfoTable(ds)
+  csvtools = require("csvtools")
+  csvFile = io.open("\/home\/pi\/microserver\/logs\/events_microwave.log", "r")
+  local lastLine = csvtools.getLastLine(csvFile)
+   local success, err = result:addRow({
+     Time = tonumber(lastLine[1]),
+	 Temperature = tonumber(lastLine[2]),
+	 Amps = tonumber(lastLine[3]),
+	 DoorStatus = tostring(lastLine[4]),
+	 CurrentStatus = tostring(lastLine[5])
+  })
+if err then return 400, err end
+  return 200, result
+end
+serviceDefinitions.Instruct_Microwave(
+  input { name="instruction", baseType="STRING", description="The Task to perform operations like restart, poweroff" },
+  output { baseType="NOTHING", description=" " },
+  description { "Restart the Refrigerator" }
+)
+services.Instruct_Microwave = function(me, headers, query, data)
+  if not data.instruction then
+    return 400, "Instruction is missing. You must provide the instruction like restart, poweroff"
+  end
+  csvtools = require("csvtools")
+  csvFile = io.open("\/home\/pi\/microserver\/logs\/microwave_instruction_details.csv", "r")
+  local csvTable = csvtools.csvfile2table(csvFile)
+  local instruct = data.instruction
+  print("Instruction received = " .. instruct)
+  print("Instruction received data.instruction = " .. data.instruction)
+  local instructionRow = 0
+  for k, v in ipairs(csvTable) do
+    print("V [k] = " .. v[k] .. "--k = " .. k)
+	if v[k] ==  instruct then
+		instructionRow = k
+		break
+	end  -- end of if
+  end  -- end of for
+  
+  if instructionRow == 0 then
+	local msgStr = "Instrcution details provided is = " .. instructionRow .. " not matching. Please provide the correct instuction details"
+	return 400, msgStr
+  end -- end of if
+  
+  local task = csvTable[instructionRow][1]
+  local sheduled_at = csvTable[instructionRow][2]
+  local timeStamp = tostring(os.time())
+  local wait = csvTable[instructionRow][3]
+  local logDetails = timeStamp .. "..Task = " .. task .. " Scheduled at (in min) = " .. sheduled_at .. " with waiting windwo (in min) = " .. wait
+  local instrcutionLogFilename = "log_" .. tostring(os.time()) .. "microwave_activity.logs"
+  local instrcutionLogPath = "\/home\/pi\/microserver\/logs\/events_microwave.log\/" .. instrcutionLogFilename
+  instructionLogFile = io.open(instrcutionLogPath, "w")
+  instructionLogFile:write(logDetails)
+  instructionLogFile:close()
+    return 200, nil
+end  -- end of function
+````
 
-### Configure Thing templates.lua
 * Refrigerator
 * Microwave
 * TV
