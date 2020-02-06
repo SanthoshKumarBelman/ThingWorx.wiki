@@ -119,6 +119,16 @@ With the connected home, one can monitor, check and instruct household appliance
 }`
 ***
 ### Configure event_log files for the appliances
+* Refrigerator Events (_events_refrigerotr.log_)
+* Microwave Events (_events_microwave.log_)
+* TV Events (_events_tv.log_)
+`Timestamp,Temperature,Power,Channel,UsageStatus
+1501507774000,4,2,"HBO","Available"
+1501507774000,4,2,"National Geography","Available"
+1501507774000,4,2,"Sprots","Available"
+1501507774000,4,2,"Movie","inUse"
+1501507774000,4,2,"Sony","inUse"
+1501507774000,4,2,"Sony","inUse"`
 ### Configure Thing templates.lua
 * Refrigerator
 * Microwave
