@@ -12,11 +12,24 @@ With connected home, one can monitor, check and instruct household appliances re
 * understanding of Lua script
 * Sensors attached with (Refrigerator, Microwave & Television)
 
-## Steps followed
-* Purchase Raspberry Pi (Model 2 / 3 / 4) and 16GB SD card (I have used 32 GB)
-* Download BalencaEtcher from ([https://www.balena.io/etcher/](https://www.balena.io/etcher/)) to flash the OS image into SD card
-* Download the Respbian OS
-* Insert the SD card into the laptop using SD Card reader
+## Steps followed (in brief)
+* Setup up the Raspberry Pi (Model 2 / 3 / 4) and 16GB SD card (I have used 32 GB)
+* Configure the EMS Gateway and define the properties for Thing using Lua script
+* Simulate the appliance logs into file and Lua would process these events to Thingworx using WSAlways on
+* In Thingworx, define the Thing Template for Refrigerator, Microwave & Television
+* In Thingworx, configure the properties as Remote in Thing Templates
+* In Thingworx, define the Thing for Refrigerator, Microwave & Television (with Thing Template as a base)
+* In Thingworx, model the UI & design the page with required widgets 
+* Conduct the end to end testing and Monitor appliance over Smartphone / Laptop (remotely)
 
+## Setup up the Raspberry Pi (Model 2 / 3 / 4)
+* Install EMS on the Raspberry Pi
+* Download the Respbian OS
+* Download BalencaEtcher from ([https://www.balena.io/etcher/](https://www.balena.io/etcher/)) to flash the OS image into SD card
+* Insert the SD card into the laptop using SD Card reader & format the SD card
+***
+![](https://github.com/SanthoshKumarBelman/ThingWorx/blob/master/SD%20Formatting.png)
+***
+* 
 
 
