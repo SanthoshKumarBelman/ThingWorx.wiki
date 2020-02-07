@@ -5,7 +5,7 @@ This POC demonstrates and covers the steps followed in achieving the goal.
 
 With the connected home, one can monitor, check and instruct household appliances remotely using a Smartphone or Laptop from anywhere say office, mall, theater so on and so forth. 
 ## Hight Level Architecture
-
+![](https://github.com/SanthoshKumarBelman/ThingWorx/blob/master/High-%20Architecture.png)
 ## Tools & technology
 * Raspberry Pi (Edge Gateway / Edge Server)
 * Edge MicroServer
