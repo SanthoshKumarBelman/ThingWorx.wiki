@@ -28,7 +28,7 @@ With the connected home, one can monitor, check and instruct household appliance
 * In Thingworx, model the UI & design the page with required widgets 
 * Conduct the end to end testing and Monitor appliance over Smartphone / Laptop (remotely)
 
-## Setup up the Raspberry Pi (Model 2 / 3 / 4)
+## Setup the Raspberry Pi (Model 2 / 3 / 4)
 * Install EMS on the Raspberry Pi
 * Download the Respbian OS
 * Download BalencaEtcher from ([https://www.balena.io/etcher/](https://www.balena.io/etcher/)) to flash the OS image into SD card
