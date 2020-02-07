@@ -66,10 +66,10 @@ With the connected home, one can monitor, check and instruct household appliance
 ```
 {
     "ws_servers": [{
-        "host": "ptcu-thingworx74-fundamentals.portal.ptc.io",
+        "host": "YOUR_THINGWORX_HOSTED_URL",
         "port": 443
     }],
-    "appKey": "8ecbd70c-3036-450d-ae3d-dc7e169e7693",
+    "appKey": "YOUR_THINGWORX_API_KEY",
     "logger": {
         "level":             "INFO",
         "publish_directory": "\/home\/pi\/microserver\/logs",
