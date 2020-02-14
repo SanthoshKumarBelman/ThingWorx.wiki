@@ -681,3 +681,4 @@ end  -- end of fuction
 ### Configure widgets (Refer the below image)
 ![](https://github.com/SanthoshKumarBelman/ThingWorx/blob/master/Thingworx_UI_modelling.gif)
 ## Testing & Snapshots
+![](https://github.com/SanthoshKumarBelman/ThingWorx/blob/master/SmartApp.gif)
