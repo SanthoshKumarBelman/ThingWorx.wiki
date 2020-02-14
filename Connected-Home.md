@@ -668,13 +668,13 @@ end  -- end of fuction
 [INFO ] 2019-12-20 11:38:55,334 wsEmsProxy::initialize: Initialization complete!
 [INFO ] 2019-12-20 11:38:55,335 ./wsems: Starting the connection.
 ```
-## Thingworx - implementation
+## Thingworx - Composer
 ### Define Thing Tempates & Thing
 ![](https://github.com/SanthoshKumarBelman/ThingWorx/blob/master/Thingworx-Composer.gif)
 ### Configure Remote Properties
 
-## Thingworx - UI implementation
-### Model Layout & Widgets
+## Thingworx - Mashup
+### Model UI Layout & Widgets
 * Use tab widget and configured it for 3 tabs
 * Other widgets used are: panel, gauge, LED, label
 * Repeat the above steps in all the 3 tabs accordingly
