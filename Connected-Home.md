@@ -670,6 +670,7 @@ end  -- end of fuction
 ```
 ## Thingworx - implementation
 ### Define Thing Tempates & Thing
+![](https://github.com/SanthoshKumarBelman/ThingWorx/blob/master/Thingworx-Composer.gif)
 ### Configure Remote Properties
 
 ## Thingworx - UI implementation
