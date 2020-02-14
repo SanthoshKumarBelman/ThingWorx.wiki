@@ -674,6 +674,10 @@ end  -- end of fuction
 
 ## Thingworx - UI implementation
 ### Model Layout & Widgets
-### COnfigure widgets
-
+* Use tab widget and configured it for 3 tabs
+* Other widgets used are: panel, gauge, LED, label
+* Repeat the above steps in all the 3 tabs accordingly
+* map the service & properties from the Things(Microwave, Refrigerator, TV) with respective widgets in Tabs
+### Configure widgets (Refer the below image)
+![](https://github.com/SanthoshKumarBelman/ThingWorx/blob/master/Thingworx_UI_modelling.gif)
 ## Testing & Snapshots
